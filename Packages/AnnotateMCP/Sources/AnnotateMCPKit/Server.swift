@@ -42,7 +42,8 @@ public struct AnnotateMCPServer: Sendable {
             }
         }
 
-        let transport = StdioTransport()
+        let stdio = StdioTransport()
+        let transport = CapabilitySanitizingTransport(wrapping: stdio, logger: stdio.logger)
         try await server.start(transport: transport)
         await server.waitUntilCompleted()
     }
